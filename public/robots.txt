@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://exprimilo.com/sitemap.xml
+Sitemap: https://exprimilo.netlify.app/sitemap.xml
