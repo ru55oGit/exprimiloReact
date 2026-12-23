@@ -87,6 +87,12 @@ function languageBackground(lang: string) {
   return BACKGROUND_BY_LANGUAGE[lang] ?? BACKGROUND_BY_LANGUAGE.es;
 }
 
+// Header, menú y diálogos: en inglés usan el rojo de la bandera de EE.UU.
+// (Old Glory Red #B31942), igual que la card destacada de la home; el resto
+// de los idiomas mantiene el rojo de siempre.
+const ACCENT_BY_LANGUAGE: Record<string, string> = { en: "#B31942" };
+const ACCENT_DEFAULT = "#e74c3c";
+
 const Layout: React.FC<LayoutProps> = ({
   children,
   showFooter = true,
@@ -99,6 +105,7 @@ const Layout: React.FC<LayoutProps> = ({
   const location = useLocation();
   const navigate = useNavigate();
   const { t, currentLanguage, setLanguage, availableLanguages } = useLanguage();
+  const ACCENT = ACCENT_BY_LANGUAGE[currentLanguage] ?? ACCENT_DEFAULT;
   const bg = languageBackground(currentLanguage);
   // El body asoma en el overscroll de celular: que acompañe al idioma.
   useEffect(() => {
@@ -282,7 +289,7 @@ const Layout: React.FC<LayoutProps> = ({
             justifyContent: "center",
             height: 80,
             px: 2,
-            borderBottom: "2px solid #e74c3c",
+            borderBottom: `2px solid ${ACCENT}`,
             background: "#fff",
             boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
             width: "100%",
@@ -313,7 +320,7 @@ const Layout: React.FC<LayoutProps> = ({
               >
                 <path
                   d="M26 6L14 19L26 32"
-                  stroke="#e74c3c"
+                  stroke={ACCENT}
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -342,7 +349,7 @@ const Layout: React.FC<LayoutProps> = ({
               >
                 <path
                   d="M11 11L27 27M11 27L27 11"
-                  stroke="#e74c3c"
+                  stroke={ACCENT}
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -369,9 +376,9 @@ const Layout: React.FC<LayoutProps> = ({
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <rect y="8" width="38" height="4" rx="2" fill="#e74c3c" />
-                <rect y="17" width="38" height="4" rx="2" fill="#e74c3c" />
-                <rect y="26" width="38" height="4" rx="2" fill="#e74c3c" />
+                <rect y="8" width="38" height="4" rx="2" fill={ACCENT} />
+                <rect y="17" width="38" height="4" rx="2" fill={ACCENT} />
+                <rect y="26" width="38" height="4" rx="2" fill={ACCENT} />
               </svg>
             </Box>
           )}
@@ -385,7 +392,7 @@ const Layout: React.FC<LayoutProps> = ({
               transform: "translateY(-50%)",
               fontFamily: headerTitle ? '"Roboto","Helvetica","Arial",sans-serif' : "Lobster, cursive",
               fontSize: headerTitle ? { xs: 18, md: 26 } : { xs: 32, md: 40 },
-              color: "#e74c3c",
+              color: ACCENT,
               letterSpacing: 1,
               cursor: "pointer",
               zIndex: 2,
@@ -411,7 +418,7 @@ const Layout: React.FC<LayoutProps> = ({
                 top: "50%",
                 transform: "translateY(-50%)",
                 fontSize: { xs: 14, md: 20 },
-                color: "#e74c3c",
+                color: ACCENT,
                 fontWeight: 700,
                 background: "#fff",
                 px: { xs: 0.8, md: 1 },
@@ -431,7 +438,7 @@ const Layout: React.FC<LayoutProps> = ({
                 top: "50%",
                 transform: "translateY(-50%)",
                 fontSize: 24,
-                color: "#e74c3c",
+                color: ACCENT,
                 fontWeight: 700,
                 background: "#fff",
                 px: 2,
@@ -532,7 +539,7 @@ const Layout: React.FC<LayoutProps> = ({
                   primaryTypographyProps={{
                     fontSize: 22,
                     fontWeight: 500,
-                    color: "#e74c3c",
+                    color: ACCENT,
                   }}
                 />
               </ListItemButton>
@@ -558,7 +565,7 @@ const Layout: React.FC<LayoutProps> = ({
                     primaryTypographyProps={{
                       fontSize: 22,
                       fontWeight: 500,
-                      color: "#e74c3c",
+                      color: ACCENT,
                     }}
                   />
                 </ListItemButton>
@@ -585,7 +592,7 @@ const Layout: React.FC<LayoutProps> = ({
                   primaryTypographyProps={{
                     fontSize: 22,
                     fontWeight: 500,
-                    color: "#e74c3c",
+                    color: ACCENT,
                   }}
                 />
                 {languageMenuOpen ? <ExpandLess /> : <ExpandMore />}
@@ -650,7 +657,7 @@ const Layout: React.FC<LayoutProps> = ({
               >
                 <ListItemText
                   primary="Política de Privacidad"
-                  primaryTypographyProps={{ fontSize: 18, fontWeight: 500, color: "#e74c3c" }}
+                  primaryTypographyProps={{ fontSize: 18, fontWeight: 500, color: ACCENT }}
                 />
               </ListItemButton>
             </ListItem>
@@ -675,7 +682,7 @@ const Layout: React.FC<LayoutProps> = ({
           sx={{
             textAlign: "center",
             fontWeight: 700,
-            color: "#e74c3c",
+            color: ACCENT,
           }}
         >
           {t.confirmExit}
@@ -702,7 +709,7 @@ const Layout: React.FC<LayoutProps> = ({
             onClick={handleConfirmExit}
             variant="contained"
             sx={{
-              backgroundColor: "#e74c3c",
+              backgroundColor: ACCENT,
               "&:hover": {
                 backgroundColor: "#c0392b",
               },

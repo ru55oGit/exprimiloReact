@@ -26,7 +26,10 @@ import { track } from "../lib/analytics";
 // secciones de texto y banners del hub). Acá las "categorías" son niveles:
 // el nivel N agrupa los emojis que esconden exactamente N palabras.
 
-const ACCENT = "#e74c3c";
+// En inglés el rojo de la página (header, botones, fichas) es el de la
+// bandera de EE.UU. (Old Glory Red #B31942); el resto mantiene el de siempre.
+const ACCENT_BY_LANGUAGE: Record<string, string> = { en: "#B31942" };
+const ACCENT_DEFAULT = "#e74c3c";
 // UTM: distingue en GA4 del hub cuánto tráfico de "volver" viene
 // específicamente del header de este juego.
 const HUB_URL = "https://www.boludeando.com/?utm_source=exprimilo&utm_medium=cross_game&utm_campaign=header_back";
@@ -57,6 +60,7 @@ export default function WelcomeScreen() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { t, currentLanguage } = useLanguage();
+  const ACCENT = ACCENT_BY_LANGUAGE[currentLanguage] ?? ACCENT_DEFAULT;
   const CARD_BG = CARD_BG_BY_LANGUAGE[currentLanguage] ?? CARD_BG_DEFAULT;
 
   const [adFree, setAdFree] = useState(false);
