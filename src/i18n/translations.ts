@@ -38,10 +38,29 @@ export interface Translation {
   removeAdsButton: string;
   removeAdsButtonBuying: string;
 
-  // Pantalla de juego (todavía no hecha)
-  comingSoonTitle: string;
-  comingSoonText: string;
+  // Pantalla de juego
   backHome: string;
+  emojiCounter: (current: number, total: number) => string;
+  // Fase 2: "Formá 3 palabras con sus letras"
+  wordsTitle: (words: number) => string;
+  nameWas: string;
+  deleteButton: string;
+  shuffleButton: string;
+  submitButton: string;
+  notAWord: string;
+  alreadyFound: string;
+  excellent: string;
+  nextEmoji: string;
+  levelDoneTitle: (level: number) => string;
+  levelDoneText: string;
+  nextLevelButton: string;
+  gameOverLives: string;
+  nextFreeRetry: string;
+  tryAgain: string;
+  rewardedAdButton: string;
+  rewardedAdConfirmButton: string;
+  rewardedAdSkipButton: string;
+  rewardedAdWaitLabel: (seconds: number) => string;
 
   // Secciones de texto de la Home
   aboutTitle: string;
@@ -83,9 +102,27 @@ export const translations: Record<SupportedLanguage, Translation> = {
     adBlockerButton: "Ya lo desactivé, continuar",
     removeAdsButton: "Sacar los anuncios",
     removeAdsButtonBuying: "Redirigiendo a MercadoPago...",
-    comingSoonTitle: "Muy pronto 🍋",
-    comingSoonText: "La pantalla de juego todavía está en construcción.",
     backHome: "Volver al inicio",
+    emojiCounter: (c, total) => `Emoji ${c} de ${total}`,
+    wordsTitle: (n) => (n === 1 ? "Formá 1 palabra con sus letras" : `Formá ${n} palabras con sus letras`),
+    nameWas: "¡Era",
+    deleteButton: "Borrar",
+    shuffleButton: "Mezclar",
+    submitButton: "Enviar",
+    notAWord: "No es una de las palabras",
+    alreadyFound: "Ya la encontraste",
+    excellent: "¡Exprimido! 🍋",
+    nextEmoji: "Vamos con el siguiente emoji...",
+    levelDoneTitle: (n) => `¡Completaste el nivel ${n}!`,
+    levelDoneText: "Exprimiste todos los emojis de este nivel.",
+    nextLevelButton: "Siguiente nivel",
+    gameOverLives: "💔 ¡Se acabaron las vidas!",
+    nextFreeRetry: "Reintento libre en",
+    tryAgain: "Volvamos a intentarlo...",
+    rewardedAdButton: "Ver un anuncio para recuperar vidas",
+    rewardedAdConfirmButton: "Reclamar recompensa",
+    rewardedAdSkipButton: "Cerrar",
+    rewardedAdWaitLabel: (seconds) => `Esperá ${seconds}s...`,
     aboutTitle: "¿Qué es Exprimilo?",
     aboutText: "Exprimilo es un juego de palabras en dos pasos. Primero tenés que adivinar qué representa el emoji que aparece en pantalla. Después, con las letras de ese nombre, tenés que formar todas las palabras que se esconden adentro: del 🐸 Rana sale «ana», de la 🌸 Flor sale «rol».",
     howToPlayTitle: "¿Cómo se juega?",
@@ -126,9 +163,27 @@ export const translations: Record<SupportedLanguage, Translation> = {
     adBlockerButton: "I disabled it, continue",
     removeAdsButton: "Remove ads",
     removeAdsButtonBuying: "Redirecting to MercadoPago...",
-    comingSoonTitle: "Coming soon 🍋",
-    comingSoonText: "The game screen is still under construction.",
     backHome: "Back to home",
+    emojiCounter: (c, total) => `Emoji ${c} of ${total}`,
+    wordsTitle: (n) => (n === 1 ? "Spell 1 word with its letters" : `Spell ${n} words with its letters`),
+    nameWas: "It was",
+    deleteButton: "Delete",
+    shuffleButton: "Shuffle",
+    submitButton: "Enter",
+    notAWord: "That's not one of the words",
+    alreadyFound: "Already found",
+    excellent: "Squeezed! 🍋",
+    nextEmoji: "On to the next emoji...",
+    levelDoneTitle: (n) => `Level ${n} complete!`,
+    levelDoneText: "You squeezed every emoji in this level.",
+    nextLevelButton: "Next level",
+    gameOverLives: "💔 Lives are over!",
+    nextFreeRetry: "Free retry in",
+    tryAgain: "Let's try again...",
+    rewardedAdButton: "Watch an ad to recover lives",
+    rewardedAdConfirmButton: "Claim reward",
+    rewardedAdSkipButton: "Close",
+    rewardedAdWaitLabel: (seconds) => `Wait ${seconds}s...`,
     aboutTitle: "What is Exprimilo?",
     aboutText: "Exprimilo is a two-step word game. First you guess what the emoji on screen stands for. Then, using the letters of that name, you find every word hidden inside it: 🌸 Flower hides «low», «row» and more.",
     howToPlayTitle: "How to play",
@@ -168,9 +223,27 @@ export const translations: Record<SupportedLanguage, Translation> = {
     adBlockerButton: "Já desativei, continuar",
     removeAdsButton: "Remover anúncios",
     removeAdsButtonBuying: "Redirecionando para o MercadoPago...",
-    comingSoonTitle: "Em breve 🍋",
-    comingSoonText: "A tela de jogo ainda está em construção.",
     backHome: "Voltar ao início",
+    emojiCounter: (c, total) => `Emoji ${c} de ${total}`,
+    wordsTitle: (n) => (n === 1 ? "Forme 1 palavra com suas letras" : `Forme ${n} palavras com suas letras`),
+    nameWas: "Era",
+    deleteButton: "Apagar",
+    shuffleButton: "Misturar",
+    submitButton: "Enviar",
+    notAWord: "Não é uma das palavras",
+    alreadyFound: "Você já encontrou",
+    excellent: "Espremido! 🍋",
+    nextEmoji: "Vamos para o próximo emoji...",
+    levelDoneTitle: (n) => `Você completou o nível ${n}!`,
+    levelDoneText: "Você espremeu todos os emojis deste nível.",
+    nextLevelButton: "Próximo nível",
+    gameOverLives: "💔 As vidas acabaram!",
+    nextFreeRetry: "Próxima tentativa gratuita em",
+    tryAgain: "Vamos tentar novamente...",
+    rewardedAdButton: "Ver um anúncio para recuperar vidas",
+    rewardedAdConfirmButton: "Resgatar recompensa",
+    rewardedAdSkipButton: "Fechar",
+    rewardedAdWaitLabel: (seconds) => `Espere ${seconds}s...`,
     aboutTitle: "O que é Exprimilo?",
     aboutText: "Exprimilo é um jogo de palavras em duas etapas. Primeiro você adivinha o que o emoji na tela representa. Depois, com as letras desse nome, você forma todas as palavras escondidas dentro dele.",
     howToPlayTitle: "Como jogar",
