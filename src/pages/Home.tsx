@@ -47,10 +47,17 @@ function nextPuzzle(level: Level, solved: number) {
   return level.puzzles[Math.min(solved, level.puzzles.length - 1)];
 }
 
+// Card destacada: en inglés usa el rojo de la bandera de EE.UU. (Old Glory
+// Red #B31942), que acompaña al fondo azul; el resto de los idiomas
+// mantiene el salmón de siempre.
+const CARD_BG_BY_LANGUAGE: Record<string, string> = { en: "#B31942" };
+const CARD_BG_DEFAULT = "#ef7063";
+
 export default function WelcomeScreen() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { t, currentLanguage } = useLanguage();
+  const CARD_BG = CARD_BG_BY_LANGUAGE[currentLanguage] ?? CARD_BG_DEFAULT;
 
   const [adFree, setAdFree] = useState(false);
   const [buyingAdFree, setBuyingAdFree] = useState(false);
@@ -217,7 +224,7 @@ export default function WelcomeScreen() {
           sx={{
             width: "100%",
             borderRadius: "24px",
-            backgroundColor: "#ef7063",
+            backgroundColor: CARD_BG,
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
