@@ -62,10 +62,12 @@ const formatFailTimer = (seconds: number): string => {
 
 const isGuessableChar = (char: string): boolean => /[\p{L}\p{N}]/u.test(char);
 
-// Las listas de palabras vienen sin tildes y con la Ñ plegada a N (ver
-// análisis), así que las fichas de la fase 2 se pliegan igual.
+// Fichas de la fase 2: sin tildes, pero la Ñ queda como letra propia
+// (normalizeText la protege). "Araña" no puede formar "rana": el
+// análisis original plegaba la Ñ a N y se limpiaron esos casos de
+// emojiAnagrams.json (2026-12-29).
 function foldLetter(char: string): string {
-  return char.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+  return normalizeText(char);
 }
 
 function shuffled<T>(items: T[]): T[] {
