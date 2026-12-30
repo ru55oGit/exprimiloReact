@@ -7,11 +7,13 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import BackspaceRoundedIcon from "@mui/icons-material/BackspaceRounded";
 import ShuffleRoundedIcon from "@mui/icons-material/ShuffleRounded";
+import OndemandVideoRoundedIcon from "@mui/icons-material/OndemandVideoRounded";
 import Layout from "../components/Layout";
 import VirtualKeyboard from "../components/VirtualKeyboard";
 import HowToPlayCollapse from "../components/HowToPlayCollapse";
 import RewardedAdModal from "../ads/RewardedAdModal";
 import { useRewardedAd } from "../ads/useRewardedAd";
+import { loadDefinitions, type Definitions } from "../data/definitions";
 import { useLanguage } from "../i18n/LanguageContext";
 import {
   EmojiPuzzle,
@@ -298,6 +300,31 @@ function Round({ puzzle, levelNumber, index, total, nextLevelNumber }: RoundProp
   );
   const currentWord = selected.map((i) => tiles[i]).join("");
 
+  // Pista con anuncio: muestra la definición de la próxima palabra sin
+  // adivinar (en el orden de los huecos: más cortas primero). Queda
+  // visible hasta que se adivina esa palabra.
+  const [definitions, setDefinitions] = useState<Definitions | null>(null);
+  const [hintedWords, setHintedWords] = useState<string[]>([]);
+  useEffect(() => {
+    let alive = true;
+    loadDefinitions(currentLanguage).then((defs) => alive && setDefinitions(defs)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [currentLanguage]);
+  const nextHintWord = targetWords.find((w) => !found.includes(w) && !hintedWords.includes(w) && definitions?.[w]);
+  const grantDefinition = useCallback(() => {
+    if (nextHintWord) setHintedWords((prev) => [...prev, nextHintWord]);
+  }, [nextHintWord]);
+  const definitionAd = useRewardedAd(
+    "exprimilo-rewarded-definition",
+    "exprimilo",
+    currentLanguage,
+    grantDefinition,
+    "definition",
+  );
+  const visibleHints = hintedWords.filter((w) => !found.includes(w) && definitions?.[w]);
+
   const pickTile = useCallback((tileIndex: number) => {
     setFeedback(null);
     setSelected((prev) => (prev.includes(tileIndex) ? prev : [...prev, tileIndex]));
@@ -510,6 +537,41 @@ function Round({ puzzle, levelNumber, index, total, nextLevelNumber }: RoundProp
               })}
             </Box>
 
+            {visibleHints.length > 0 && (
+              <Box sx={{ mt: 1.5, display: "flex", flexDirection: "column", gap: 0.75, maxWidth: 480, width: "100%" }}>
+                {visibleHints.map((w) => (
+                  <Box
+                    key={w}
+                    sx={{
+                      backgroundColor: "rgba(255,255,255,0.95)",
+                      color: "#333",
+                      borderRadius: 2,
+                      px: 1.5,
+                      py: 1,
+                      fontSize: 15,
+                      lineHeight: 1.35,
+                      boxShadow: "0 3px 8px rgba(0,0,0,0.15)",
+                    }}
+                  >
+                    <Box component="span" sx={{ fontWeight: 800, color: ACCENT, mr: 0.75 }}>
+                      💡 {t.definitionHint(w.length)}:
+                    </Box>
+                    {definitions?.[w]}
+                  </Box>
+                ))}
+              </Box>
+            )}
+            {nextHintWord && (
+              <Button
+                onClick={definitionAd.requestAd}
+                disabled={!definitionAd.canShowAd}
+                startIcon={<OndemandVideoRoundedIcon />}
+                sx={{ ...outlineButtonSx, mt: 1.5 }}
+              >
+                {t.watchAdDefinitionButton}
+              </Button>
+            )}
+
             {/* Palabra en armado; tiembla si no es válida */}
             <Box
               key={shakeKey}
@@ -718,6 +780,20 @@ function Round({ puzzle, levelNumber, index, total, nextLevelNumber }: RoundProp
         onConfirm={rewardedAd.handleAdWatched}
         onSkip={rewardedAd.handleAdSkipped}
         onImageClick={rewardedAd.handleImageClick}
+        confirmLabel={t.rewardedAdConfirmButton}
+        skipLabel={t.rewardedAdSkipButton}
+        waitLabel={t.rewardedAdWaitLabel}
+      />
+
+      <RewardedAdModal
+        locale={currentLanguage}
+        open={definitionAd.showingAd}
+        adCreative={definitionAd.adCreative}
+        canConfirmReward={definitionAd.canConfirmReward}
+        secondsUntilCanConfirm={definitionAd.secondsUntilCanConfirm}
+        onConfirm={definitionAd.handleAdWatched}
+        onSkip={definitionAd.handleAdSkipped}
+        onImageClick={definitionAd.handleImageClick}
         confirmLabel={t.rewardedAdConfirmButton}
         skipLabel={t.rewardedAdSkipButton}
         waitLabel={t.rewardedAdWaitLabel}

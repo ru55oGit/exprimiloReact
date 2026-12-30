@@ -30,6 +30,8 @@ export interface Translation {
 
   // Teclado virtual (ver VirtualKeyboard)
   watchAdEliminateButton: string;
+  watchAdDefinitionButton: string;
+  definitionHint: (letters: number) => string;
 
   // Ads
   adBlockerTitle: string;
@@ -97,6 +99,8 @@ export const translations: Record<SupportedLanguage, Translation> = {
     cancel: "CANCELAR",
     confirm: "CONFIRMAR",
     watchAdEliminateButton: "Ver anuncio (elimina 3 letras)",
+    watchAdDefinitionButton: "Ver definición",
+    definitionHint: (letters) => `${letters} letras`,
     adBlockerTitle: "Tenés un bloqueador de anuncios activo",
     adBlockerMessage: "Este juego es gratuito gracias a los anuncios. Por favor desactivá tu bloqueador para poder jugar.",
     adBlockerButton: "Ya lo desactivé, continuar",
@@ -158,6 +162,8 @@ export const translations: Record<SupportedLanguage, Translation> = {
     cancel: "CANCEL",
     confirm: "CONFIRM",
     watchAdEliminateButton: "Watch ad (remove 3 letters)",
+    watchAdDefinitionButton: "See a definition",
+    definitionHint: (letters) => `${letters} letters`,
     adBlockerTitle: "Ad blocker detected",
     adBlockerMessage: "This game is free thanks to ads. Please disable your ad blocker to continue playing.",
     adBlockerButton: "I disabled it, continue",
@@ -218,6 +224,8 @@ export const translations: Record<SupportedLanguage, Translation> = {
     cancel: "CANCELAR",
     confirm: "CONFIRMAR",
     watchAdEliminateButton: "Ver anúncio (elimina 3 letras)",
+    watchAdDefinitionButton: "Ver definição",
+    definitionHint: (letters) => `${letters} letras`,
     adBlockerTitle: "Bloqueador de anúncios detectado",
     adBlockerMessage: "Este jogo é gratuito graças aos anúncios. Desative seu bloqueador para continuar jogando.",
     adBlockerButton: "Já desativei, continuar",
