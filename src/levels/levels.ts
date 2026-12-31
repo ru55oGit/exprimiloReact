@@ -29,6 +29,54 @@ interface RawRow {
 
 export const MAX_LEVEL = 14;
 
+// Parecido entre dos emojis: proporción de palabras compartidas (Jaccard).
+// Skate, Steak y Seta forman exactamente las mismas palabras: 1.
+function similarity(a: EmojiPuzzle, b: EmojiPuzzle): number {
+  const setA = new Set(a.words);
+  const shared = b.words.filter((w) => setA.has(w)).length;
+  if (!shared) return 0;
+  return shared / (a.words.length + b.words.length - shared);
+}
+
+// Cuántos emojis recientes miramos para no repetir palabras.
+const SPREAD_WINDOW = 4;
+
+// Reordena un nivel para que los emojis con palabras en común no queden
+// cerca. Greedy determinístico (el progreso se guarda por posición): en cada
+// paso elige el emoji menos parecido a los últimos jugados; si empatan,
+// primero el que tiene más "parecidos" pendientes, así no se acumulan al
+// final, y después el orden original.
+function spreadSimilar(puzzles: EmojiPuzzle[]): EmojiPuzzle[] {
+  const sim = puzzles.map((a) => puzzles.map((b) => (a === b ? 0 : similarity(a, b))));
+  const remaining = puzzles.map((_, i) => i);
+  const placed: number[] = [];
+  while (remaining.length) {
+    const recent = placed.slice(-SPREAD_WINDOW);
+    let best = -1;
+    let bestPenalty = Infinity;
+    let bestPending = -1;
+    for (const i of remaining) {
+      // Pesa más el parecido con el emoji inmediatamente anterior.
+      const penalty = recent.reduce(
+        (acc, j, k) => acc + sim[i][j] * (k + 1),
+        0,
+      );
+      const pending = remaining.filter((j) => sim[i][j] > 0).length;
+      if (
+        penalty < bestPenalty - 1e-9 ||
+        (Math.abs(penalty - bestPenalty) < 1e-9 && pending > bestPending)
+      ) {
+        best = i;
+        bestPenalty = penalty;
+        bestPending = pending;
+      }
+    }
+    placed.push(best);
+    remaining.splice(remaining.indexOf(best), 1);
+  }
+  return placed.map((i) => puzzles[i]);
+}
+
 const cache: Partial<Record<SupportedLanguage, Level[]>> = {};
 
 export function getLevels(lang: SupportedLanguage): Level[] {
@@ -41,7 +89,7 @@ export function getLevels(lang: SupportedLanguage): Level[] {
     const puzzles = rows
       .filter((r) => r.nc === n && r.ex.length === n)
       .map((r) => ({ emoji: r.e, name: r.w, words: r.ex }));
-    if (puzzles.length) levels.push({ number: n, puzzles });
+    if (puzzles.length) levels.push({ number: n, puzzles: spreadSimilar(puzzles) });
   }
   cache[lang] = levels;
   return levels;
